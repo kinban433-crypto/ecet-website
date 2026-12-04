@@ -8,7 +8,7 @@ export default function AboutSection() {
           <div data-reveal className="relative">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/about.svg"
+              src="/images/about.jpg"
               alt="Équipe d’ingénieurs et techniciens ECET en présentation"
               className="h-full w-full rounded-lg object-cover"
             />

@@ -10,7 +10,7 @@ export default function HeroSection() {
       <div className="absolute inset-0">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/images/hero.svg"
+          src="/images/hero.jpg"
           alt="Équipe d’ingénieurs ECET en visite de chantier et lecture de plans"
           className="h-full w-full object-cover"
         />

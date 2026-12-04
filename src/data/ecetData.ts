@@ -100,7 +100,7 @@ export const projects: Project[] = [
     title: 'Pont de Rabat',
     caption:
       'Études structurelles et suivi technique d’ouvrage de franchissement et accès routiers.',
-    image: '/images/project-pont-de-rabat.svg',
+    image: '/images/project-pont-de-rabat.jpg',
     localisation: 'Rabat',
     domaine: 'Infrastructures routières & ferroviaires',
     mission:
@@ -113,7 +113,7 @@ export const projects: Project[] = [
     title: 'Autoroute A6',
     caption:
       'Études géotechniques, terrassements, assainissement et ouvrages hydrauliques.',
-    image: '/images/project-autoroute-a6.svg',
+    image: '/images/project-autoroute-a6.jpg',
     localisation: 'Casablanca – Rabat',
     domaine: 'Infrastructures routières & ferroviaires',
     mission:
@@ -126,7 +126,7 @@ export const projects: Project[] = [
     title: 'Complexe Immobilier à Casablanca',
     caption:
       'Ingénierie structure, VRD souterrains et coordination technique multi-lots.',
-    image: '/images/project-complexe-immobilier.svg',
+    image: '/images/project-complexe-immobilier.jpg',
     localisation: 'Casablanca',
     domaine: 'Bâtiment et Génie Civil',
     mission:
@@ -139,7 +139,7 @@ export const projects: Project[] = [
     title: 'Complexe Hospitalier à Marrakech',
     caption:
       'Conception structurelle, conformité réglementaire et suivi d’exécution.',
-    image: '/images/project-complexe-hospitalier.svg',
+    image: '/images/project-complexe-hospitalier.jpg',
     localisation: 'Marrakech',
     domaine: 'Bâtiment et Génie Civil',
     mission:
