@@ -23,3 +23,6 @@ tsconfig.tsbuildinfo
 # OS
 .DS_Store
 Thumbs.db
+
+# next.js generated
+AGENTS.md

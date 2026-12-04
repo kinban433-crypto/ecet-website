@@ -16,9 +16,22 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: 'ECET — Expert Civil Engineering Technologies (Bureau d’Études)',
+  title: 'ECET — Expert Civil Engineering Technologies | Bureau d’Études au Maroc',
   description:
-    'ECET — Expert Civil Engineering Technologies : études et conseil en génie civil et infrastructures (Bureau d’Études Techniques) au Maroc.',
+    'ECET — Expert Civil Engineering Technologies : bureau d’études techniques multidisciplinaire au Maroc. Études, conception et maîtrise d’œuvre pour infrastructures, bâtiments et aménagement.',
+  openGraph: {
+    title: 'ECET — Expert Civil Engineering Technologies',
+    description:
+      'Bureau d’études techniques multidisciplinaire au Maroc : infrastructures, bâtiments, eau et environnement.',
+    type: 'website',
+    locale: 'fr_MA',
+  },
+};
+
+export const viewport = {
+  themeColor: '#1B365D',
+  width: 'device-width',
+  initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -27,7 +40,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       lang="fr"
       className={`${plusJakartaSans.variable} ${inter.variable}`}
     >
-      <body>{children}</body>
+      <body>
+      <a href="#accueil" className="skip-link">
+        Aller au contenu principal
+      </a>
+      {children}
+    </body>
     </html>
   );
 }

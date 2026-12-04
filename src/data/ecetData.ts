@@ -155,7 +155,7 @@ export const navLinks = [
   { label: 'Accueil', href: '#accueil' },
   { label: 'Expertise', href: '#expertise' },
   { label: 'Projets', href: '#projets' },
-  { label: 'Carrières', href: '#carriere' },
+  { label: 'Qui sommes-nous', href: '#qui-sommes-nous' },
   { label: 'Blog', href: '#blog' },
 ];
 
