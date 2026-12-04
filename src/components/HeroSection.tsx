@@ -12,6 +12,7 @@ export default function HeroSection() {
         <img
           src="/images/hero.jpg"
           alt="Équipe d’ingénieurs ECET en visite de chantier et lecture de plans"
+          loading="lazy"
           className="h-full w-full object-cover"
         />
         <div className="absolute inset-0 bg-navy/80" />

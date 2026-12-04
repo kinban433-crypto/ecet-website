@@ -10,6 +10,7 @@ export default function AboutSection() {
             <img
               src="/images/about.jpg"
               alt="Équipe d’ingénieurs et techniciens ECET en présentation"
+              loading="lazy"
               className="h-full w-full rounded-lg object-cover"
             />
           </div>
