@@ -60,22 +60,26 @@ export default function ServicesGrid() {
                 className="service-card"
                 style={{ transitionDelay: `${index * 100}ms` }}
               >
-                <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#E5E1D7] bg-white transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-1.5 hover:border-[#1B4332] hover:shadow-[0_16px_32px_rgba(20,60,45,0.08)]">
-                  <div className="relative aspect-[4/3] overflow-hidden bg-[#F1F4EF]">
+                <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-[#E5E1D7] bg-white p-6 transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-1.5 hover:border-[#1B4332] hover:shadow-[0_16px_32px_rgba(20,60,45,0.08)]">
+                  {/* Background image: hidden by default, slides in on hover */}
+                  <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={service.slides[0].src}
-                      alt={service.slides[0].alt}
+                      alt=""
                       loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-110 group-hover:translate-x-1"
+                      className="h-full w-full object-cover translate-y-full opacity-0 transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-hover:scale-105"
                     />
+                    <div className="absolute inset-0 bg-forest-deep/70 opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100" />
                   </div>
-                  <div className="flex flex-1 flex-col p-6">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F1F4EF] text-forest transition-transform duration-300 ease-out group-hover:scale-[1.06]">
+                  <div className="relative z-10 flex flex-1 flex-col">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F1F4EF] text-forest transition-[transform,background-color,color] duration-300 ease-out group-hover:scale-[1.06] group-hover:bg-cream/15 group-hover:text-cream">
                       <Icon className="h-5 w-5" strokeWidth={1.7} aria-hidden="true" />
                     </span>
-                    <h3 className="mt-5 text-[18px] leading-snug text-heading">{service.title}</h3>
-                    <p className="mt-2 text-[13px] leading-relaxed text-body">
+                    <h3 className="mt-5 text-[18px] leading-snug text-heading transition-colors duration-300 ease-out group-hover:text-cream">
+                      {service.title}
+                    </h3>
+                    <p className="mt-2 text-[13px] leading-relaxed text-body transition-colors duration-300 ease-out group-hover:text-cream/85">
                       {service.description}
                     </p>
                   </div>
