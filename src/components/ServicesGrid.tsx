@@ -48,7 +48,7 @@ export default function ServicesGrid() {
 
         <ul
           ref={gridRef}
-          className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+          className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
           aria-label="Services d’ingénierie ECET"
         >
           {services.map((service, index) => {
