@@ -58,7 +58,7 @@ export default function Navbar() {
     <header className="sticky top-0 z-50">
       <div className="bg-forest-deep text-cream">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-2">
-          <p className="text-[11px] text-cream/70">
+          <p className="hidden text-[11px] text-cream/70 sm:block">
             © 2026 ECET – Bureau d’études.
           </p>
           <div className="flex items-center gap-4">

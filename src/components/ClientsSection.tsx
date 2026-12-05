@@ -80,7 +80,7 @@ function TrackGroup({ duplicate = false }: { duplicate?: boolean }) {
       {trustedClients.map((client) => (
         <li
           key={`${client.name}-${duplicate ? 'copy' : 'main'}`}
-          className="group flex min-h-[84px] min-w-[224px] items-center justify-center rounded-xl border border-border bg-white px-5 py-4"
+          className="group flex min-h-[84px] min-w-[180px] items-center justify-center rounded-xl border border-border bg-white px-5 py-4 sm:min-w-[224px]"
         >
           <ClientLogo client={client} variant="marquee" />
         </li>

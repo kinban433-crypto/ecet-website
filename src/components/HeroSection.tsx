@@ -26,7 +26,7 @@ export default function HeroSection() {
             Bureau d’études techniques, Casablanca
           </p>
 
-          <h1 className="mt-4 text-[36px] leading-[1.06] text-cream sm:text-[46px] lg:text-[54px]">
+          <h1 className="mt-4 text-[32px] leading-[1.06] text-cream sm:text-[46px] lg:text-[54px]">
             L’<span className="text-[#c9e4b7]">ingénierie</span> du bâtiment et des infrastructures
           </h1>
 
@@ -39,7 +39,7 @@ export default function HeroSection() {
             <button
               type="button"
               onClick={openQuoteModal}
-              className="inline-flex items-center gap-2 rounded-full bg-cream px-6 py-3.5 text-sm font-semibold text-forest shadow-lg shadow-forest-deep/20 transition-colors hover:bg-white"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-cream px-6 py-3.5 text-sm font-semibold text-forest shadow-lg shadow-forest-deep/20 transition-colors hover:bg-white sm:w-auto"
             >
               Demander un devis
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -50,7 +50,7 @@ export default function HeroSection() {
                 event.preventDefault();
                 scrollToSection('expertise');
               }}
-              className="inline-flex items-center gap-2 rounded-full border border-cream/45 bg-cream/10 px-6 py-3.5 text-sm font-semibold text-cream transition-colors hover:border-cream hover:bg-cream/15"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-cream/45 bg-cream/10 px-6 py-3.5 text-sm font-semibold text-cream transition-colors hover:border-cream hover:bg-cream/15 sm:w-auto"
             >
               Découvrir nos services
             </a>

@@ -46,7 +46,7 @@ export default function CarrieresPage() {
       <Navbar />
       <main className="bg-cream pb-20 pt-12">
         <div className="mx-auto max-w-6xl px-5">
-          <h1 className="max-w-2xl text-[38px] leading-tight text-heading md:text-[48px]">
+          <h1 className="max-w-2xl text-[30px] leading-tight text-heading sm:text-[38px] md:text-[48px]">
             Construisez avec nous
           </h1>
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-body md:text-[15px]">
