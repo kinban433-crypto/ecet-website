@@ -37,7 +37,7 @@ export default function ServicesGrid() {
 
   return (
     <section id="expertise" className="bg-[#F6F6F2] py-16 md:py-24">
-      <div className="mx-auto max-w-6xl px-5">
+      <div className="mx-auto max-w-7xl px-5 md:px-8">
         <div className="max-w-2xl">
           <h2 className="text-[30px] leading-tight text-heading md:text-[38px]">Nos services</h2>
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-body md:text-[15px]">
@@ -48,7 +48,7 @@ export default function ServicesGrid() {
 
         <ul
           ref={gridRef}
-          className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
+          className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
           aria-label="Services d’ingénierie ECET"
         >
           {services.map((service, index) => {
@@ -62,7 +62,7 @@ export default function ServicesGrid() {
               >
                 <article
                   tabIndex={0}
-                  className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-[#E5E1D7] bg-white p-6 transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-1.5 hover:border-[#1B4332] hover:shadow-[0_16px_32px_rgba(20,60,45,0.08)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B4332]"
+                  className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-[#E5E1D7] bg-white p-6 md:p-7 transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-1.5 hover:border-[#1B4332] hover:shadow-[0_16px_32px_rgba(20,60,45,0.08)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B4332]"
                 >
                   {/* Background image: hidden on desktop until hover/focus, shown by default on small screens */}
                   <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
