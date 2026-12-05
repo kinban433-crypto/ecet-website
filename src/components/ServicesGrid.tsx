@@ -60,14 +60,25 @@ export default function ServicesGrid() {
                 className="service-card"
                 style={{ transitionDelay: `${index * 100}ms` }}
               >
-                <article className="group flex h-full flex-col rounded-2xl border border-[#E5E1D7] bg-white p-6 transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-1.5 hover:border-[#1B4332] hover:shadow-[0_16px_32px_rgba(20,60,45,0.08)]">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F1F4EF] text-forest transition-transform duration-300 ease-out group-hover:scale-[1.06]">
-                    <Icon className="h-5 w-5" strokeWidth={1.7} aria-hidden="true" />
-                  </span>
-                  <h3 className="mt-5 text-[18px] leading-snug text-heading">{service.title}</h3>
-                  <p className="mt-2 text-[13px] leading-relaxed text-body">
-                    {service.description}
-                  </p>
+                <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#E5E1D7] bg-white transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-1.5 hover:border-[#1B4332] hover:shadow-[0_16px_32px_rgba(20,60,45,0.08)]">
+                  <div className="relative aspect-[4/3] overflow-hidden bg-[#F1F4EF]">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={service.slides[0].src}
+                      alt={service.slides[0].alt}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-110 group-hover:translate-x-1"
+                    />
+                  </div>
+                  <div className="flex flex-1 flex-col p-6">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F1F4EF] text-forest transition-transform duration-300 ease-out group-hover:scale-[1.06]">
+                      <Icon className="h-5 w-5" strokeWidth={1.7} aria-hidden="true" />
+                    </span>
+                    <h3 className="mt-5 text-[18px] leading-snug text-heading">{service.title}</h3>
+                    <p className="mt-2 text-[13px] leading-relaxed text-body">
+                      {service.description}
+                    </p>
+                  </div>
                 </article>
               </li>
             );
