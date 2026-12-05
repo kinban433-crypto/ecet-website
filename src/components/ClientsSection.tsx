@@ -11,31 +11,6 @@ import {
 
 gsap.registerPlugin(ScrollTrigger);
 
-function initials(name: string) {
-  const cleaned = name.replace(/^(Sté|Société)\s+/i, '').trim();
-  const words = cleaned.split(/\s+/).filter(Boolean);
-  if (words.length === 1) return cleaned.slice(0, 2).toUpperCase();
-  return words
-    .filter((word) => word.length > 2)
-    .slice(0, 2)
-    .map((word) => word[0])
-    .join('')
-    .toUpperCase();
-}
-
-function Monogram({ name, large = false }: { name: string; large?: boolean }) {
-  return (
-    <span
-      className={`flex shrink-0 items-center justify-center rounded-lg bg-[#F1F4EF] font-serif text-forest ${
-        large ? 'h-12 w-12 text-[15px]' : 'h-9 w-9 text-[12px]'
-      }`}
-      aria-hidden="true"
-    >
-      {initials(name)}
-    </span>
-  );
-}
-
 function ClientLogo({
   client,
   variant,
@@ -48,15 +23,15 @@ function ClientLogo({
   const box = variant === 'marquee' ? 'h-8 max-w-[170px]' : 'h-9 max-w-[150px]';
 
   if (!showImage) {
+    // No monogram fallback: render the client name as text only.
     if (variant === 'marquee') {
       return (
-        <span className="flex items-center gap-3">
-          <Monogram name={client.name} />
-          <span className="text-[13px] leading-snug text-heading">{client.name}</span>
-        </span>
+        <span className="text-[13px] leading-snug text-heading">{client.name}</span>
       );
     }
-    return <Monogram name={client.name} large />;
+    return (
+      <span className="text-[13px] leading-snug text-heading">{client.name}</span>
+    );
   }
 
   return (

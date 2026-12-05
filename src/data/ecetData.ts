@@ -235,8 +235,8 @@ export const trustedClients: ClientReference[] = [
   { name: 'Société Marocaine de Stockage', logo: '/logos/somas-dark.png' },
   { name: 'Gold Cheese Morocco', logo: '/logos/gold-cheese-dark.png' },
   { name: 'Stop Fire Electrobat Division', logo: '/logos/sfed.png' },
-  { name: 'Live Telco' },
-  { name: 'SMGA' },
+  { name: 'Live Telco', logo: '/logos/livetelco.png' },
+  { name: 'SMGA', logo: '/logos/smga.png' },
   { name: 'OCP Group', logo: '/logos/ocp-group.png' },
 ];
 
@@ -244,9 +244,9 @@ export const recentClients: ClientReference[] = [
   { name: 'Al Barid Bank', logo: '/logos/al-barid-bank.png' },
   { name: 'Siemens Healthineers', logo: '/logos/siemens-healthineers.svg' },
   { name: 'Suez Group', logo: '/logos/suez.svg' },
-  { name: 'Sté de Marquage et Signalisation' },
+  { name: 'Sté de Marquage et Signalisation', logo: '/logos/sms.png' },
   { name: 'Villa Blanca Urban Hotel', logo: '/logos/villa-blanca-dark.png' },
-  { name: 'Odyssée Sanitaire' },
+  { name: 'Odyssée Sanitaire', logo: '/logos/odyssee.png' },
   { name: 'Pralinor', logo: '/logos/pralinor.svg' },
   { name: 'Marsa Maroc', logo: '/logos/marsa-maroc.png' },
 ];
