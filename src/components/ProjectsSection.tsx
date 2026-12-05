@@ -27,7 +27,7 @@ function ProjectCard({
           {project.localisation}
         </span>
       </div>
-      <div className={`relative overflow-hidden ${stacked ? 'aspect-[16/8]' : 'aspect-[4/3]'}`}>
+              <div className={`relative overflow-hidden ${stacked ? 'aspect-[16/9]' : 'aspect-[4/3]'}`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={project.image}
@@ -59,7 +59,7 @@ export default function ProjectsSection() {
 
   return (
     <section id="projets" className="bg-cream py-16 md:py-20">
-      <div className="mx-auto max-w-6xl px-5">
+      <div className="mx-auto max-w-7xl px-5 md:px-8">
         <SectionHeading
           eyebrow="Réalisations"
           title="Projets Réalisés"
@@ -81,7 +81,7 @@ export default function ProjectsSection() {
         </div>
 
         {/* Mobile and reduced motion: static grid */}
-        <div className="project-grid mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4" data-project-grid>
+        <div className="project-grid mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-project-grid>
           {projects.map((project) => (
             <ProjectCard key={project.id} project={project} onOpen={setSelected} />
           ))}
