@@ -1,83 +1,269 @@
 import {
   Building2,
-  Route,
-  Landmark,
+  Calculator,
+  ClipboardCheck,
   Droplets,
-  Mountain,
-  HardHat,
+  Landmark,
+  Layers,
+  Leaf,
+  Route,
+  ShieldCheck,
+  Zap,
   type LucideIcon,
 } from 'lucide-react';
 
+/* ---------------------------------- Brand ----------------------------------- */
+
+export const brand = {
+  name: 'ECET',
+  fullName: 'Expert Civil Engineering Technologie',
+  shortName: 'ECET – Bureau d’études',
+  tagline:
+    'Bureau d’études techniques et d’ingénierie à Casablanca : bâtiment, génie civil, structures métalliques, VRD, fluides et électricité.',
+  since: 2020,
+  city: 'Casablanca',
+};
+
 /* ---------------------------------- Services --------------------------------- */
+
+export interface ServiceSlide {
+  src: string;
+  alt: string;
+  caption: string;
+}
 
 export interface ServiceItem {
   icon: LucideIcon;
   title: string;
   description: string;
+  slides: ServiceSlide[];
 }
 
 export const services: ServiceItem[] = [
   {
-    icon: Building2,
-    title: 'Études et Planification Urbaine',
+    icon: Layers,
+    title: 'Étude Structure',
     description:
-      'Schémas directeurs, aménagement urbain, VRD, voiries et planification territoriale pour communes et zones d’expansion au Maroc.',
+      'Béton armé, charpente métallique et bois : dimensionnement, plans APS, APD et DCE, modélisation 3D.',
+    slides: [
+      {
+        src: '/images/service-structure.jpg',
+        alt: 'Charpente métallique d’un bâtiment en construction, poutres et poteaux assemblés',
+        caption: 'Charpente métallique, assemblages et plans d’atelier.',
+      },
+      {
+        src: '/images/project-pont-rabat.jpg',
+        alt: 'Pont de Rabat, ouvrage de franchissement et accès routiers',
+        caption: 'Ouvrages d’art, calculs et suivi d’exécution.',
+      },
+    ],
   },
   {
-    icon: Route,
-    title: 'Infrastructures Routières & Ferroviaires',
+    icon: Zap,
+    title: 'Étude Électrique',
     description:
-      'Études géométriques, chaussées, ouvrages d’art, ponts, échangeurs et plateformes ferroviaires selon normes marocaines et internationales.',
-  },
-  {
-    icon: Landmark,
-    title: 'Bâtiment et Génie Civil',
-    description:
-      'Calcul de structures béton armé et charpente métallique, fondations profondes, conformité parasismique (RPS) et suivi technique.',
+      'Installations électriques, notes de calcul, CPS des lots CFO et CFA, schémas et plans de distribution.',
+    slides: [
+      {
+        src: '/images/etude-electrique.jpg',
+        alt: 'Technicien en gants manipulant des câbles dans une armoire électrique',
+        caption: 'Installations électriques et plans de distribution.',
+      },
+      {
+        src: '/images/service-mep.jpg',
+        alt: 'Local technique avec armoires électriques et gaines de ventilation',
+        caption: 'Coordination des lots techniques et notes de calcul.',
+      },
+    ],
   },
   {
     icon: Droplets,
-    title: 'Eau, Assainissement & Environnement',
+    title: 'Étude Fluides',
     description:
-      'Adduction d’eau potable (AEP), réseaux d’assainissement eaux usées et pluviales, stations de traitement et études d’impact.',
+      'CVC, eau chaude sanitaire, réseaux d’eau potable et d’assainissement, dimensionnement des équipements.',
+    slides: [
+      {
+        src: '/images/service-mep.jpg',
+        alt: 'Réseaux CVC et gaines techniques dans un local de bâtiment',
+        caption: 'CVC, plomberie et réseaux techniques.',
+      },
+      {
+        src: '/images/etude-electrique.jpg',
+        alt: 'Intervention technique sur une installation de bâtiment',
+        caption: 'Notes de calcul et suivi des travaux.',
+      },
+    ],
   },
   {
-    icon: Mountain,
-    title: 'Géotechnique & Études de Sols',
+    icon: Route,
+    title: 'Lotissement & VRD',
     description:
-      'Campagnes de sondages, essais in situ et laboratoire, dimensionnement des fondations et confortement de talus.',
+      'Lotissements, voiries et réseaux divers, éclairage public, analyse du terrain, pistes et routes.',
+    slides: [
+      {
+        src: '/images/service-vrd.jpg',
+        alt: 'Chantier de voirie avec tranchée, buses en béton et engin de terrassement',
+        caption: 'Voiries, réseaux divers et terrassements.',
+      },
+      {
+        src: '/images/project-autoroute-a6.jpg',
+        alt: 'Autoroute A6 traversant les collines marocaines',
+        caption: 'Infrastructures routières et assainissement.',
+      },
+    ],
   },
   {
-    icon: HardHat,
-    title: 'Maîtrise d’Œuvre & Contrôle Technique',
+    icon: Leaf,
+    title: 'Étude d’Environnement',
     description:
-      'Direction de l’exécution des travaux (DET), ordonnancement et pilotage (OPC), contrôle qualité et suivi de chantier.',
+      'Études d’impact, approbation réglementaire et suivi du dossier jusqu’à l’acceptabilité environnementale.',
+    slides: [
+      {
+        src: '/images/service-vrd.jpg',
+        alt: 'Travaux de réseaux urbains dans un environnement résidentiel',
+        caption: 'Études d’impact et accompagnement réglementaire.',
+      },
+      {
+        src: '/images/agence-rabat.jpg',
+        alt: 'Bâtiment et espaces extérieurs plantés',
+        caption: 'Intégration du projet dans son environnement.',
+      },
+    ],
+  },
+  {
+    icon: ClipboardCheck,
+    title: 'Project Management & OPC',
+    description:
+      'Gestion de projet, maîtrise d’ouvrage déléguée, ordonnancement, pilotage et coordination du chantier.',
+    slides: [
+      {
+        src: '/images/hero-engineers.jpg',
+        alt: 'Ingénieurs ECET en visite de chantier, lecture de plans',
+        caption: 'Pilotage de projet et suivi de chantier.',
+      },
+      {
+        src: '/images/team-ecet.jpg',
+        alt: 'Équipe d’ingénieurs et de cadres du bureau d’études ECET',
+        caption: 'Coordination des phases et des intervenants.',
+      },
+    ],
+  },
+  {
+    icon: Calculator,
+    title: 'Chiffrage & Métrés',
+    description:
+      'Quantification des travaux, chiffrage des coûts, vérification des décomptes et optimisation budgétaire.',
+    slides: [
+      {
+        src: '/images/team-ecet.jpg',
+        alt: 'Équipe ECET réunie autour d’un projet',
+        caption: 'Métrés, chiffrage et analyse des coûts.',
+      },
+      {
+        src: '/images/project-complexe-casablanca.jpg',
+        alt: 'Complexe immobilier à Casablanca, façades et balcons',
+        caption: 'Économie de la construction.',
+      },
+    ],
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Sécurité Incendie',
+    description:
+      'Notice de sécurité, désenfumage, compartimentage, classement ERP et IGH, SSI et moyens de secours.',
+    slides: [
+      {
+        src: '/images/service-mep.jpg',
+        alt: 'Local technique équipé de réseaux et d’armoires',
+        caption: 'Systèmes de sécurité et lots techniques.',
+      },
+      {
+        src: '/images/project-complexe-marrakech.jpg',
+        alt: 'Complexe hospitalier à Marrakech, entrée et façades',
+        caption: 'Dossiers de sécurité et conformité.',
+      },
+    ],
   },
 ];
 
-/* --------------------------------- Agencies ---------------------------------- */
+/* --------------------------- Detailed expertise cards ------------------------ */
+
+export interface ExpertiseCard {
+  title: string;
+  icon: LucideIcon;
+  image?: string;
+  items: string[];
+}
+
+export const expertiseCards: ExpertiseCard[] = [
+  {
+    title: 'Étude Structure',
+    icon: Layers,
+    items: [
+      'Béton armé, charpente métallique & bois.',
+      'Réalisation des plans APS, APD et DCE structure.',
+      'Conception et dimensionnement détaillé des éléments structurels.',
+      'Élaboration du CPS du lot Gros œuvre.',
+      'Vérification, contrôle et suivi des travaux d’exécution.',
+      'Modélisation en 3D du bâtiment.',
+    ],
+  },
+  {
+    title: 'Étude Électrique',
+    icon: Zap,
+    image: '/images/etude-electrique.jpg',
+    items: [
+      'Conception des installations électriques.',
+      'Réalisation des notes de calcul.',
+      'Élaboration des CPS des lots CFO et CFA.',
+      'Schémas électriques et plans de distribution.',
+      'Vérification, contrôle et suivi des travaux d’exécution.',
+    ],
+  },
+];
+
+/* ----------------------------------- Clients --------------------------------- */
+
+export interface ClientReference {
+  name: string;
+  logo?: string;
+}
+
+export const trustedClients: ClientReference[] = [
+  { name: 'Air Liquide', logo: '/logos/air-liquide.svg' },
+  { name: 'UM6P', logo: '/logos/um6p.png' },
+  { name: 'Société Marocaine de Stockage', logo: '/logos/somas-dark.png' },
+  { name: 'Gold Cheese Morocco', logo: '/logos/gold-cheese-dark.png' },
+  { name: 'Stop Fire Electrobat Division', logo: '/logos/sfed.png' },
+  { name: 'Live Telco' },
+  { name: 'SMGA' },
+  { name: 'OCP Group', logo: '/logos/ocp-group.png' },
+];
+
+export const recentClients: ClientReference[] = [
+  { name: 'Al Barid Bank', logo: '/logos/al-barid-bank.png' },
+  { name: 'Siemens Healthineers', logo: '/logos/siemens-healthineers.svg' },
+  { name: 'Suez Group', logo: '/logos/suez.svg' },
+  { name: 'Sté de Marquage et Signalisation' },
+  { name: 'Villa Blanca Urban Hotel', logo: '/logos/villa-blanca-dark.png' },
+  { name: 'Odyssée Sanitaire' },
+  { name: 'Pralinor', logo: '/logos/pralinor.svg' },
+  { name: 'Marsa Maroc', logo: '/logos/marsa-maroc.png' },
+];
+
+/* -------------------------------- Agency ------------------------------------- */
 
 export interface Agency {
   city: string;
-  description: string;
+  region: string;
+  image: string;
 }
 
 export const agencies: Agency[] = [
   {
     city: 'Casablanca',
-    description: 'Siège social & coordination des grands projets d’infrastructure et bâtiments.',
-  },
-  {
-    city: 'Rabat',
-    description: 'Pôle institutionnel, équipements publics et études d’aménagement territorial.',
-  },
-  {
-    city: 'Tanger',
-    description: 'Pôle portuaire, zones industrielles, logistique et infrastructures côtières.',
-  },
-  {
-    city: 'Marrakech',
-    description: 'Pôle tourisme, hospitalité, voiries et projets régionaux.',
+    region: 'Siège, Aïn Chock',
+    image: '/images/agence-casablanca.webp',
   },
 ];
 
@@ -100,7 +286,7 @@ export const projects: Project[] = [
     title: 'Pont de Rabat',
     caption:
       'Études structurelles et suivi technique d’ouvrage de franchissement et accès routiers.',
-    image: '/images/project-pont-de-rabat.jpg',
+    image: '/images/project-pont-rabat.jpg',
     localisation: 'Rabat',
     domaine: 'Infrastructures routières & ferroviaires',
     mission:
@@ -126,7 +312,7 @@ export const projects: Project[] = [
     title: 'Complexe Immobilier à Casablanca',
     caption:
       'Ingénierie structure, VRD souterrains et coordination technique multi-lots.',
-    image: '/images/project-complexe-immobilier.jpg',
+    image: '/images/project-complexe-casablanca.jpg',
     localisation: 'Casablanca',
     domaine: 'Bâtiment et Génie Civil',
     mission:
@@ -139,7 +325,7 @@ export const projects: Project[] = [
     title: 'Complexe Hospitalier à Marrakech',
     caption:
       'Conception structurelle, conformité réglementaire et suivi d’exécution.',
-    image: '/images/project-complexe-hospitalier.jpg',
+    image: '/images/project-complexe-marrakech.jpg',
     localisation: 'Marrakech',
     domaine: 'Bâtiment et Génie Civil',
     mission:
@@ -152,27 +338,39 @@ export const projects: Project[] = [
 /* ----------------------------------- Nav ------------------------------------- */
 
 export const navLinks = [
-  { label: 'Accueil', href: '#accueil' },
-  { label: 'Expertise', href: '#expertise' },
-  { label: 'Projets', href: '#projets' },
-  { label: 'Qui sommes-nous', href: '#qui-sommes-nous' },
-  { label: 'Blog', href: '#blog' },
+  { label: 'Accueil', href: '/#accueil' },
+  { label: 'Services', href: '/#expertise' },
+  { label: 'Projets', href: '/#projets' },
+  { label: 'Clients', href: '/#clients' },
+];
+
+export const pageLinks = [
+  { label: 'Carrières', href: '/carrieres' },
+  { label: 'Contact', href: '/contact' },
 ];
 
 /* --------------------------------- Socials ---------------------------------- */
 
 export const socials = [
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/company/ecet' },
-  { label: 'Facebook', href: 'https://www.facebook.com/ecetma' },
-  { label: 'X', href: 'https://x.com/ecetma' },
+  {
+    label: 'LinkedIn',
+    href: 'https://www.linkedin.com/company/e-c-e-t',
+  },
   { label: 'Email', href: 'mailto:contact@ecet.ma' },
 ];
 
 /* -------------------------------- Contact info ------------------------------- */
 
 export const contactInfo = {
-  address: '15 Avenue d’Alger, Casablanca, Maroc',
-  phone: '+212 5 22 48 17 89',
+  address:
+    '161, Centre Tah, 4e étage, bureau 15, Bd Tah, Aïn Chock, Casablanca 20470',
+  addressShort: '161, Centre Tah, Bd Tah, Aïn Chock, Casablanca',
+  phone: '+212 6 64 42 74 68',
   email: 'contact@ecet.ma',
-  whatsappUrl: 'https://wa.me/212522481789',
+  careersEmail: 'contact@ecet.ma',
+  whatsappUrl: 'https://wa.me/212664427468',
+  hours: 'Lundi – Vendredi, 9h00 – 17h30',
+  website: 'https://ecet.ma',
+  mapsUrl:
+    'https://www.google.com/maps/search/?api=1&query=161+Centre+Tah+Bd+Tah+Ain+Chock+Casablanca',
 };

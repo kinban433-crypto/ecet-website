@@ -1,79 +1,75 @@
 'use client';
 
-import { ArrowRight, FileText } from 'lucide-react';
+import { ArrowRight, Phone } from 'lucide-react';
+import ParticleField from './ParticleField';
+import { brand, contactInfo } from '@/data/ecetData';
 import { openQuoteModal } from '@/lib/quoteModal';
 import { scrollToSection } from '@/lib/scroll';
-
-const trustItems = [
-  'ISO 9001',
-  '4 agences au Maroc',
-  '6 domaines d’expertise',
-  'Normes marocaines & internationales',
-];
 
 export default function HeroSection() {
   return (
     <section id="accueil" className="relative isolate overflow-hidden">
-      {/* Backdrop */}
-      <div className="absolute inset-0 -z-10">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/images/hero.jpg"
-          alt="Équipe d’ingénieurs ECET en visite de chantier et lecture de plans"
-          loading="lazy"
-          className="h-full w-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-navy-deep/90 via-navy/80 to-navy-deep/95" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(59,110,156,0.25),transparent_60%)]" />
-      </div>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/images/hero-engineers.jpg"
+        alt=""
+        aria-hidden="true"
+        fetchPriority="high"
+        className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
+      />
+      <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(16,41,31,0.9)_0%,rgba(16,41,31,0.72)_35%,rgba(16,41,31,0.18)_65%,transparent_82%)]" />
+      <ParticleField className="-z-0 opacity-35" />
 
-      <div className="relative mx-auto max-w-7xl px-4 py-24 md:py-32 lg:py-40">
-        <div className="max-w-3xl">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-medium uppercase tracking-[0.2em] text-white/90 backdrop-blur">
-            <span className="h-1.5 w-1.5 rounded-full bg-steel" />
-            Bureau d’Études Techniques — Maroc
-          </span>
-
-          <h1 className="mt-6 text-4xl font-bold leading-[1.05] tracking-tight text-white md:text-6xl lg:text-7xl">
-            Expert Civil Engineering Technologies
-            <span className="block text-steel">ECET</span>
-          </h1>
-
-          <p className="mt-5 max-w-2xl text-lg text-white/85 md:text-xl">
-            Études, conception et maîtrise d’œuvre pour les infrastructures, les bâtiments et
-            l’aménagement — de la planification à la réception des ouvrages.
+      <div className="relative z-10 mx-auto max-w-6xl px-5 pb-16 pt-14 lg:pb-20 lg:pt-20">
+        <div className="max-w-2xl">
+          <p className="text-sm font-medium text-cream/85">
+            Bureau d’études techniques, Casablanca
           </p>
 
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+          <h1 className="mt-4 text-[36px] leading-[1.06] text-cream sm:text-[46px] lg:text-[54px]">
+            L’<span className="text-[#c9e4b7]">ingénierie</span> du bâtiment et des infrastructures
+          </h1>
+
+          <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-cream/85">
+            ECET, bureau d’études techniques à Casablanca, accompagne maîtres d’ouvrage et
+            promoteurs, de la conception structurelle au suivi de chantier.
+          </p>
+
+          <div className="mt-7 flex flex-wrap items-center gap-3">
             <button
+              type="button"
               onClick={openQuoteModal}
-              className="inline-flex items-center justify-center gap-2 rounded-md bg-steel px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-steel/30 transition-all hover:bg-white hover:text-navy"
+              className="inline-flex items-center gap-2 rounded-full bg-cream px-6 py-3.5 text-sm font-semibold text-forest shadow-lg shadow-forest-deep/20 transition-colors hover:bg-white"
             >
-              <FileText className="h-4 w-4" />
-              Demander une étude
+              Demander un devis
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
             <a
-              href="#projets"
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToSection('projets');
+              href="#expertise"
+              onClick={(event) => {
+                event.preventDefault();
+                scrollToSection('expertise');
               }}
-              className="inline-flex items-center justify-center gap-2 rounded-md border border-white/40 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur transition-colors hover:border-white hover:bg-white/10"
+              className="inline-flex items-center gap-2 rounded-full border border-cream/45 bg-cream/10 px-6 py-3.5 text-sm font-semibold text-cream transition-colors hover:border-cream hover:bg-cream/15"
             >
-              Voir nos projets
-              <ArrowRight className="h-4 w-4" />
+              Découvrir nos services
             </a>
           </div>
-        </div>
 
-        {/* Trust strip */}
-        <div className="mt-14 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-white/15 pt-6">
-          {trustItems.map((item) => (
-            <div key={item} className="flex items-center gap-2 text-sm text-white/80">
-              <span className="h-1 w-1 rounded-full bg-steel" />
-              {item}
-            </div>
-          ))}
+          <p className="mt-4 text-sm font-medium text-cream/85">
+            Depuis {brand.since}, bureau d’études indépendant
+          </p>
+
+          <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-xs text-cream/75">
+            <span>{contactInfo.addressShort}</span>
+            <a
+              href={`tel:${contactInfo.phone.replace(/\s/g, '')}`}
+              className="inline-flex items-center gap-2 transition-colors hover:text-cream"
+            >
+              <Phone className="h-3.5 w-3.5 text-[#c9e4b7]" aria-hidden="true" />
+              {contactInfo.phone}
+            </a>
+          </div>
         </div>
       </div>
     </section>

@@ -130,7 +130,7 @@ export default function QuoteModal() {
       >
         <div className="flex items-center justify-between border-b border-border px-6 py-4">
           <h3 className="text-lg font-semibold tracking-tight text-heading">
-            {submitted ? 'Demande envoyée' : 'Demande d’Étude'}
+            {submitted ? 'Demande envoyée' : 'Demande d’étude'}
           </h3>
           <button
             type="button"

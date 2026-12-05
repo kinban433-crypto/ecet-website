@@ -1,9 +1,12 @@
 import Navbar from '@/components/Navbar';
 import HeroSection from '@/components/HeroSection';
-import ServicesSection from '@/components/ServicesSection';
+import ServicesGrid from '@/components/ServicesGrid';
 import AgenciesSection from '@/components/AgenciesSection';
 import ProjectsSection from '@/components/ProjectsSection';
+import ImageTrailGallery from '@/components/ImageTrailGallery';
+import ClientsSection from '@/components/ClientsSection';
 import AboutSection from '@/components/AboutSection';
+import CareersSection from '@/components/CareersSection';
 import Footer from '@/components/Footer';
 import QuoteModal from '@/components/QuoteModal';
 import LenisProvider from '@/components/LenisProvider';
@@ -17,10 +20,13 @@ export default function Home() {
       <Navbar />
       <main>
         <HeroSection />
-        <ServicesSection />
+        <ServicesGrid />
         <AgenciesSection />
         <ProjectsSection />
+        <ImageTrailGallery />
+        <ClientsSection />
         <AboutSection />
+        <CareersSection />
       </main>
       <Footer />
       <QuoteModal />

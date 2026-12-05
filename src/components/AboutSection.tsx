@@ -1,82 +1,63 @@
-export default function AboutSection() {
-  const values = [
-    {
-      title: 'Rigueur technique',
-      text: 'Calculs, vérifications et suivi documenté selon les normes en vigueur.',
-    },
-    {
-      title: 'Conformité',
-      text: 'Alignement sur la norme ISO 9001 et les référentiels marocains/internationaux.',
-    },
-    {
-      title: 'Proximité',
-      text: 'Équipes qualifiées présentes dans 4 villes pour un suivi de chantier rapproché.',
-    },
-  ];
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
+import EcetWordmark from './EcetWordmark';
+import SectionHeading from './SectionHeading';
+import { brand, contactInfo } from '@/data/ecetData';
 
+export default function AboutSection() {
   return (
-    <section id="qui-sommes-nous" className="bg-surface-subtle py-24">
-      <div className="mx-auto max-w-7xl px-4">
-        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
-          {/* Visual */}
-          <div data-reveal className="relative">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl shadow-xl shadow-navy/10">
+    <section id="qui-sommes-nous" className="bg-cream py-16 md:py-24">
+      <div className="mx-auto max-w-6xl px-5">
+        <SectionHeading title="Bienvenue chez ECET" />
+
+        <div className="mt-10 grid items-center gap-8 lg:grid-cols-[1.05fr_1fr] lg:gap-12">
+          <div className="relative">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/images/about.jpg"
-                alt="Équipe d’ingénieurs et techniciens ECET en présentation"
+                src="/images/team-ecet.jpg"
+                alt="Équipe d’ingénieurs et de cadres du bureau d’études ECET"
                 loading="lazy"
                 className="h-full w-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-tr from-navy/40 to-transparent" />
+              <div className="absolute inset-0 bg-forest/10" />
             </div>
-            {/* Floating card */}
-            <div className="absolute -bottom-6 -right-4 w-56 rounded-xl border border-border bg-surface p-4 shadow-lg shadow-navy/10 sm:-right-8">
-              <p className="text-xs font-semibold uppercase tracking-wider text-steel">
-                Certification
-              </p>
-              <p className="mt-1 text-lg font-bold tracking-tight text-heading">ISO 9001</p>
-              <p className="mt-1 text-xs text-body">
-                Management de la qualité au cœur de nos méthodes.
-              </p>
+            <div className="absolute bottom-4 left-4 rounded-md bg-cream/95 px-4 py-3 shadow-sm">
+              <EcetWordmark size="sm" />
             </div>
           </div>
 
-          {/* Narrative */}
           <div>
-            <span className="text-xs font-semibold uppercase tracking-[0.22em] text-steel">
-              À propos
-            </span>
-            <h2 className="mt-3 text-3xl font-bold tracking-tight text-heading md:text-4xl">
-              Qui Sommes-Nous
-            </h2>
-            <p className="mt-5 text-body">
-              ECET (Expert Civil Engineering Technologies) est un Bureau d’Études Techniques
-              multidisciplinaire présent au Maroc. Il accompagne collectivités, maîtrises d’œuvre et
-              acteurs privés dans la réalisation de projets d’infrastructure, d’aménagement et de
-              bâtiment.
+            <p className="text-sm leading-relaxed text-body md:text-[15px]">
+              <strong className="font-semibold text-heading">
+                {brand.fullName} ({brand.name})
+              </strong>{' '}
+              est votre partenaire de confiance dans le domaine du génie civil, du BTP et de la
+              construction. Basé à Casablanca, notre bureau d’études techniques vous accompagne en
+              conception, planification et gestion de projets.
             </p>
-            <p className="mt-4 text-body">
-              La rigueur technique, l’alignement sur la norme ISO 9001 et la présence d’ingénieurs
-              et techniciens qualifiés sont au cœur de nos méthodes.
+            <p className="mt-4 text-sm leading-relaxed text-body md:text-[15px]">
+              Nos missions couvrent les études, le dimensionnement, les pièces écrites et la
+              maîtrise d’œuvre : de l’esquisse aux plans d’exécution, puis au suivi des travaux.
             </p>
 
-            <ul className="mt-8 grid gap-4 sm:grid-cols-1">
-              {values.map((v) => (
-                <li
-                  key={v.title}
-                  className="flex gap-4 rounded-lg border border-border bg-surface p-4"
-                >
-                  <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-steel/10 text-steel">
-                    ✓
-                  </span>
-                  <div>
-                    <p className="font-semibold text-heading">{v.title}</p>
-                    <p className="mt-1 text-sm text-body">{v.text}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
+            <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-border pt-5 text-xs text-body">
+              <span>Depuis {brand.since}</span>
+              <span className="h-3 w-px bg-border" aria-hidden="true" />
+              <span>{brand.city}</span>
+              <span className="h-3 w-px bg-border" aria-hidden="true" />
+              <span>Bâtiment, TP et fluides</span>
+            </div>
+
+            <p className="mt-4 text-xs text-body">{contactInfo.addressShort}</p>
+
+            <Link
+              href="/contact"
+              className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-forest underline-offset-4 hover:underline"
+            >
+              En savoir plus sur ECET
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </div>

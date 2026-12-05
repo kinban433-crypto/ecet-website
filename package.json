@@ -1,11 +1,12 @@
 {
-  "name": "ecet-bureau-etes",
+  "name": "ecet-bureau-etudes",
   "version": "1.0.0",
   "private": true,
-  "description": "ECET - Bureau d'etudes (Morocco): Next.js App Router, TypeScript, Tailwind CSS",
+  "description": "ECET - Expert Civil Engineering Technologie, bureau d'etudes (Morocco): Next.js App Router, TypeScript, Tailwind CSS",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "postbuild": "node scripts/alias-rsc-segments.mjs",
     "start": "next start",
     "typecheck": "tsc --noEmit"
   },

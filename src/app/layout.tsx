@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import './globals.css';
-import { Inter, Plus_Jakarta_Sans } from 'next/font/google';
+import { Inter, Playfair_Display } from 'next/font/google';
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const playfair = Playfair_Display({
   subsets: ['latin'],
-  variable: '--font-plus-jakarta',
+  variable: '--font-playfair',
   display: 'swap',
 });
 
@@ -16,36 +16,61 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: 'ECET — Expert Civil Engineering Technologies | Bureau d’Études au Maroc',
+  metadataBase: new URL('https://ecet.ma'),
+  title: {
+    default: 'ECET – Expert Civil Engineering Technologie | Casablanca',
+    template: '%s | ECET – Bureau d’études',
+  },
   description:
-    'ECET — Expert Civil Engineering Technologies : bureau d’études techniques multidisciplinaire au Maroc. Études, conception et maîtrise d’œuvre pour infrastructures, bâtiments et aménagement.',
+    'ECET, Expert Civil Engineering Technologie, bureau d’études techniques à Casablanca : structure, électricité, fluides, VRD, environnement, management de projet, chiffrage et sécurité incendie.',
+  alternates: {
+    canonical: '/',
+  },
   openGraph: {
-    title: 'ECET — Expert Civil Engineering Technologies',
+    title: 'ECET – Expert Civil Engineering Technologie',
     description:
-      'Bureau d’études techniques multidisciplinaire au Maroc : infrastructures, bâtiments, eau et environnement.',
+      'Bureau d’études techniques à Casablanca : structure, électricité, fluides, VRD, environnement, management de projet et sécurité incendie.',
+    url: 'https://ecet.ma/',
+    siteName: 'ECET – Bureau d’études',
     type: 'website',
     locale: 'fr_MA',
+    images: [
+      {
+        url: '/images/og-cover.jpg',
+        width: 1392,
+        height: 752,
+        alt: 'ECET – Bureau d’études, bureau d’études techniques à Casablanca',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'ECET – Bureau d’études',
+    description:
+      'Bureau d’études techniques à Casablanca : structure, électricité, fluides, VRD, environnement, management de projet et sécurité incendie.',
+    images: ['/images/og-cover.jpg'],
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
 };
 
 export const viewport = {
-  themeColor: '#1B365D',
+  themeColor: '#1d4a39',
   width: 'device-width',
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html
-      lang="fr"
-      className={`${plusJakartaSans.variable} ${inter.variable}`}
-    >
+    <html lang="fr" className={`${playfair.variable} ${inter.variable}`}>
       <body>
-      <a href="#accueil" className="skip-link">
-        Aller au contenu principal
-      </a>
-      {children}
-    </body>
+        <a href="#accueil" className="skip-link">
+          Aller au contenu principal
+        </a>
+        {children}
+      </body>
     </html>
   );
 }

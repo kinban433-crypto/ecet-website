@@ -1,0 +1,79 @@
+'use client';
+
+import { useEffect, useRef } from 'react';
+import { services } from '@/data/ecetData';
+
+export default function ServicesGrid() {
+  const gridRef = useRef<HTMLUListElement | null>(null);
+
+  useEffect(() => {
+    const grid = gridRef.current;
+    if (!grid) return;
+
+    const cards = Array.from(grid.querySelectorAll<HTMLElement>('[data-service-card]'));
+
+    if (
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      !('IntersectionObserver' in window)
+    ) {
+      cards.forEach((card) => card.classList.add('is-visible'));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      },
+      { threshold: 0.16, rootMargin: '0px 0px -48px 0px' }
+    );
+
+    cards.forEach((card) => observer.observe(card));
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <section id="expertise" className="bg-[#F6F6F2] py-16 md:py-24">
+      <div className="mx-auto max-w-6xl px-5">
+        <div className="max-w-2xl">
+          <h2 className="text-[30px] leading-tight text-heading md:text-[38px]">Nos services</h2>
+          <p className="mt-3 max-w-xl text-sm leading-relaxed text-body md:text-[15px]">
+            Huit expertises complémentaires pour accompagner votre projet, de la conception au
+            suivi de chantier.
+          </p>
+        </div>
+
+        <ul
+          ref={gridRef}
+          className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
+          aria-label="Services d’ingénierie ECET"
+        >
+          {services.map((service, index) => {
+            const Icon = service.icon;
+            return (
+              <li
+                key={service.title}
+                data-service-card
+                className="service-card"
+                style={{ transitionDelay: `${index * 100}ms` }}
+              >
+                <article className="group flex h-full flex-col rounded-2xl border border-[#E5E1D7] bg-white p-6 transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-1.5 hover:border-[#1B4332] hover:shadow-[0_16px_32px_rgba(20,60,45,0.08)]">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F1F4EF] text-forest transition-transform duration-300 ease-out group-hover:scale-[1.06]">
+                    <Icon className="h-5 w-5" strokeWidth={1.7} aria-hidden="true" />
+                  </span>
+                  <h3 className="mt-5 text-[18px] leading-snug text-heading">{service.title}</h3>
+                  <p className="mt-2 text-[13px] leading-relaxed text-body">
+                    {service.description}
+                  </p>
+                </article>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  );
+}

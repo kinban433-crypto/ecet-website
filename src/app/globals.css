@@ -1,20 +1,37 @@
 @import "tailwindcss";
 
 :root {
-  --bg-navy-primary: #1B365D;
-  --bg-navy-deep: #152A48;
-  --accent-steel: #3B6E9C;
-  --bg-surface-white: #FFFFFF;
-  --bg-surface-subtle: #F7F9FC;
-  --text-heading: #1E293B;
-  --text-body: #475569;
-  --border-subtle: #E2E8F0;
+  --bg-cream: #f4f0e6;
+  --bg-cream-deep: #eae3d3;
+  --bg-surface-white: #ffffff;
+  --bg-surface-subtle: #f4f0e6;
+
+  --green-950: #10291f;
+  --green-900: #16382c;
+  --green-800: #1d4a39;
+  --green-700: #245844;
+  --green-500: #3c7a61;
+  --accent-brass: #b5894c;
+  --ecet-teal: #12b3a2;
+  --ecet-lime: #7cc242;
+
+  --bg-navy-primary: var(--green-800);
+  --bg-navy-deep: var(--green-950);
+  --accent-steel: var(--green-700);
+  --text-heading: #1e2e27;
+  --text-body: #56635c;
+  --border-subtle: #e2dacb;
 }
 
 @theme inline {
   --color-navy: var(--bg-navy-primary);
   --color-navy-deep: var(--bg-navy-deep);
   --color-steel: var(--accent-steel);
+  --color-gold: var(--accent-brass);
+  --color-cream: var(--bg-cream);
+  --color-cream-deep: var(--bg-cream-deep);
+  --color-forest: var(--green-800);
+  --color-forest-deep: var(--green-950);
   --color-surface: var(--bg-surface-white);
   --color-surface-subtle: var(--bg-surface-subtle);
   --color-heading: var(--text-heading);
@@ -22,27 +39,46 @@
   --color-border: var(--border-subtle);
 }
 
+html,
+body {
+  overflow-x: clip;
+}
+
 html {
   scroll-behavior: smooth;
 }
 
+section[id],
+footer[id] {
+  scroll-margin-top: 92px;
+}
+
 body {
   margin: 0;
-  font-family: var(--font-plus-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   color: var(--text-heading);
-  background-color: var(--bg-surface-white);
+  background-color: var(--bg-cream);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
 
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-playfair), Georgia, "Times New Roman", serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
 ::selection {
-  background-color: var(--accent-steel);
-  color: var(--bg-surface-white);
+  background-color: var(--green-800);
+  color: var(--bg-cream);
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent-steel);
+  outline: 2px solid var(--green-700);
   outline-offset: 2px;
   border-radius: 4px;
 }
@@ -53,12 +89,147 @@ body {
   top: 0;
   z-index: 100;
   padding: 0.5rem 1rem;
-  background: var(--bg-navy-primary);
+  background: var(--green-900);
   color: #fff;
   border-radius: 0 0 6px 0;
 }
 .skip-link:focus {
   left: 0;
+}
+
+/* A word filled with the hero photograph. */
+.text-photo {
+  background-image: linear-gradient(rgba(22, 56, 44, 0.68), rgba(22, 56, 44, 0.68)),
+    url("/images/etude-electrique.jpg");
+  background-size: cover;
+  background-position: center 55%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Letter portal: section titles open through a 3D plane on first view. */
+.portal-text {
+  perspective: 720px;
+}
+.portal-word {
+  display: inline-block;
+  white-space: pre;
+}
+.portal-char {
+  display: inline-block;
+  transform-origin: 50% 100%;
+}
+.portal-text.portal-ready .portal-char {
+  opacity: 0;
+  transform: translate3d(0, 0, -320px) rotateX(72deg) scale(0.7);
+}
+.portal-text.portal-ready.portal-in .portal-char {
+  animation: portal-open 0.75s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+}
+
+@keyframes portal-open {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -8px, -320px) rotateX(72deg) scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Exploded view: the building layers separate as the diagram scrolls in. */
+.exploded-stage {
+  --explode: 1;
+}
+.exploded-layer {
+  transform: translateY(calc(var(--explode) * var(--offset, 0px)));
+}
+
+/* Stacking project cards: sticky pile on desktop, static grid elsewhere. */
+.project-stack {
+  display: none;
+}
+.project-stick {
+  position: sticky;
+}
+
+@media (min-width: 1024px) {
+  .project-stack {
+    display: block;
+  }
+  .project-grid {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-stack {
+    display: none !important;
+  }
+  .project-grid {
+    display: grid !important;
+  }
+}
+
+/* Four-column services: staggered scroll reveal and 300ms card lift. */
+.service-card {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+.service-card.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-card {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Client marquee fades at the viewport edges. */
+.client-marquee {
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    black 3%, 
+    black 97%,
+    transparent 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .client-marquee {
+    mask-image: none;
+  }
+}
+
+/* Image trail over the gallery. */
+.trail-item {
+  animation: image-trail 0.98s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes image-trail {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.8) rotate(var(--rot, 0deg));
+  }
+  12% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -64%) scale(1.05) rotate(var(--rot, 0deg));
+  }
 }
 
 /* Entrance transitions are driven by gsap ScrollTrigger on [data-reveal] elements. */
